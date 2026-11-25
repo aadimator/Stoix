@@ -124,28 +124,26 @@ classifiers = [
 ]
 dependencies = [
     "brax>=0.9.0",
-    "chex>=0.1.89",
+    "chex>=0.1.90",
     "colorama>=0.4.6",
     "craftax>=1.4.5",
-    "distrax",
+    "distrax>=0.1.9",
     "flashbax @ git+https://github.com/instadeepai/flashbax@main",
-    "id-marl-eval @ git+https://github.com/EdanToledo/marl-eval@main",
     "optax @ git+https://github.com/google-deepmind/optax.git@main",
     "xminigrid @ git+https://github.com/corl-team/xland-minigrid.git@main",
     "gymnax @ git+https://github.com/RobertTLange/gymnax.git@main",
     "popjym @ git+https://github.com/FLAIROx/popjym.git@main",
     "popgym-arcade @ git+https://github.com/bolt-research/popgym-arcade.git@main",
-    "stoa-env[all] @ git+https://github.com/EdanToledo/Stoa.git@main",
+    "stoa-env[brax,gymnax,jumanji,navix,pgx,xminigrid] @ git+https://github.com/EdanToledo/Stoa.git@main",
     "envpool>=0.8.4 ; sys_platform == 'linux'",
     "flax>=0.10.5",
     "gymnasium>=1.1.1",
     "huggingface-hub>=0.30.1",
     "hydra-core>=1.3.2",
     "jaxarc>=1.0.3",
-    "jax>=0.4.25,<0.6.0",
+    "jax>=0.5.3",
     "jaxlib>=0.5.3",
     "jumanji>=1.0.0",
-    "kinetix-env>=1.0.6",
     "mctx>=0.0.5",
     "navix>=0.7.0",
     "neptune>=1.13.0",
@@ -153,9 +151,11 @@ dependencies = [
     "omegaconf>=2.3.0",
     "pgx>=2.6.0",
     "protobuf>=3.20.2",
-    "rlax>=0.1.6",
+    "rlax>=0.1.9",
     "tensorboard-logger>=0.1.0",
-    "tensorflow-probability>=0.25.0",
+    # tensorflow-probability 0.25 (the last release) fails to import on jax >= 0.6;
+    # distrax >= 0.1.9 depends on tfp-nightly, which provides the same module.
+    "tfp-nightly>=0.26.0.dev20260101",
     "tqdm>=4.67.1",
     "wandb>=0.19.8",
     "playground>=0.0.5",
@@ -173,6 +173,15 @@ dev = [
 ]
 
 [project.optional-dependencies]
+# Kinetix pins jax<0.6 and numpy==1.26.4, and marl-eval numpy<2; both are imported lazily
+# (Kinetix envs and networks, the JSON logger), so they are opt-in to allow jax >= 0.6.
+kinetix = [
+  "kinetix-env>=1.0.6",
+  "stoa-env[kinetix] @ git+https://github.com/EdanToledo/Stoa.git@main",
+]
+marl-eval = [
+  "id-marl-eval @ git+https://github.com/EdanToledo/marl-eval@main",
+]
 disco = [
   "disco_rl @ git+https://github.com/google-deepmind/disco_rl.git@main ; python_version >= '3.11'",
 ]
