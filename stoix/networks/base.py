@@ -60,7 +60,10 @@ class FeedForwardCritic(nn.Module):
 
 
 class FeedForwardActorCritic(nn.Module):
-    """Simple Feedforward Joint Actor Critic Network."""
+    """Simple Feedforward Joint Actor Critic Network.
+
+    An action head with a true `needs_observation` attribute also gets the observation, for
+    example to mask actions."""
 
     action_head: nn.Module
     critic_head: nn.Module
@@ -79,6 +82,8 @@ class FeedForwardActorCritic(nn.Module):
 
         obs_embedding = self.input_layer(observation, **(input_kwargs or {}))
         obs_embedding = self.torso(obs_embedding, **(torso_kwargs or {}))
+        if getattr(self.action_head, "needs_observation", False):
+            actor_head_kwargs = {"observation": observation, **(actor_head_kwargs or {})}
         actor_output = self.action_head(obs_embedding, **(actor_head_kwargs or {}))
         critic_output = self.critic_head(obs_embedding, **(critic_head_kwargs or {}))
 
