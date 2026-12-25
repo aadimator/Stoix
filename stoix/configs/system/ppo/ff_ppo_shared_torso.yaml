@@ -1,0 +1,19 @@
+# --- Defaults FF-PPO with a shared torso ---
+
+system_name: ff_ppo_shared_torso # Name of the system.
+
+# --- RL hyperparameters ---
+lr: 3e-4 # Learning rate for the shared network
+rollout_length: 128 # Number of environment steps per vectorised environment
+epochs: 4 # Number of ppo epochs per training data batch.
+num_minibatches: 16 # Number of minibatches per ppo epoch
+gamma: 0.99 # Discounting factor.
+gae_lambda: 0.95 # Lambda value for GAE computation.
+clip_eps: 0.2 # Clipping value for PPO updates and value function
+ent_coef: 0.01 # Entropy regularisation term for loss function
+vf_coef: 0.5 # Critic weight
+max_grad_norm: 0.5 # Maximum norm of the gradients for a weight update.
+decay_learning_rates: True # Whether learning rates should be linearly decayed during training.
+lr_schedule_timesteps: ~ # Number of environment steps the decay spans. Defaults to the length of the run.
+reward_scale: 1.0 # Scale factor for rewards, useful for environments with large reward magnitudes.
+standardize_advantages: True # Whether to standardize the advantages.
