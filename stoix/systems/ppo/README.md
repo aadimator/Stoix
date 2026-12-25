@@ -5,6 +5,7 @@ A popular on-policy actor-critic algorithm known for simplicity, effectiveness, 
 ## Implementations
 - `anakin/`:
   - `ff_ppo.py`: Standard PPO for discrete actions
+  - `ff_ppo_shared_torso.py`: PPO with one network for the policy and value function (discrete)
   - `ff_ppo_continuous.py`: PPO for continuous actions
   - `ff_ppo_penalty.py`: PPO with KL penalty (discrete)
   - `ff_ppo_penalty_continuous.py`: PPO with KL penalty (continuous)

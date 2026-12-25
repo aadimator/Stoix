@@ -55,6 +55,7 @@ echo "=========================================="
 print_status "Testing Core Algorithms..."
 
 run_algorithm "python stoix/systems/ppo/anakin/ff_ppo.py $COMMON_PARAMS" "PPO (Discrete)"
+run_algorithm "python stoix/systems/ppo/anakin/ff_ppo_shared_torso.py $COMMON_PARAMS" "PPO (Shared Torso)"
 run_algorithm "python stoix/systems/ppo/anakin/ff_ppo_continuous.py $COMMON_PARAMS" "PPO (Continuous)"
 run_algorithm "python stoix/systems/q_learning/ff_dqn.py $COMMON_PARAMS" "DQN"
 run_algorithm "python stoix/systems/q_learning/ff_ddqn.py $COMMON_PARAMS" "Double DQN"
