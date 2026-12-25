@@ -33,6 +33,9 @@ def make_learning_rate(
 ) -> Union[float, Callable]:
     """Returns a constant learning rate or a learning rate schedule.
 
+    The schedule spans the run, or `config.system.lr_schedule_timesteps` if it is set. A span
+    longer than the run gives the first part of a longer run's schedule.
+
     Args:
         init_lr: initial learning rate.
         config: system configuration.
@@ -46,8 +49,16 @@ def make_learning_rate(
         num_minibatches = 1
 
     if config.system.decay_learning_rates:
-        return make_learning_rate_schedule(
-            init_lr, config.arch.num_updates, num_epochs, num_minibatches
-        )
+        num_updates = config.arch.num_updates
+        schedule_timesteps = config.system.get("lr_schedule_timesteps")
+        if schedule_timesteps is not None:
+            num_updates = int(schedule_timesteps) // (
+                config.system.rollout_length * config.arch.total_num_envs
+            )
+            if num_updates < config.arch.num_updates:
+                raise ValueError(
+                    f"system.lr_schedule_timesteps={schedule_timesteps} is shorter than the run."
+                )
+        return make_learning_rate_schedule(init_lr, num_updates, num_epochs, num_minibatches)
     else:
         return init_lr
